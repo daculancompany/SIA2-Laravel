@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('students2', function (Blueprint $table) {
-            $table->id(); 
-            $table->foreignId('user2_id')->constrained('users')->onDelete('cascade'); 
-            $table->enum('role_user', ['admin', 'student', 'faculty'])->default('student');
+        Schema::create('students3', function (Blueprint $table) {
+            $table->id();
+             $table->foreignId('student_id')->constrained('users')->onDelete('cascade'); 
+            $table->string("fname",100);
             $table->timestamps();
         });
     }
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('students2');
+        Schema::dropIfExists('students3');
     }
 };
