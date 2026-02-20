@@ -5,15 +5,15 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\NameController;
 
 Route::get('/', function () {
-   //echo "homepage";
-   return view('aboutus');
+   echo "homepage";
+  // return view('aboutus');
 });
 
 
 
-Route::get('/aboutus', function () {
-  return view('hello');
-});
+// Route::get('/aboutus', function () {
+//   return view('hello');
+// });
 
 
 
