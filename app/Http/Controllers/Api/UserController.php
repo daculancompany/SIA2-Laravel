@@ -16,7 +16,7 @@ class UserController extends Controller
     public function index()
     {
         
-        $users = User::all();
+        $users = User::with('subjects')->get();
         return response()->json([
             'success' => true,
             'users'  => $users

@@ -19,6 +19,12 @@ Route::get('/', function () {
 
 
 
+Route::get('/login', function () {
+   echo "Need to login to access this page";
+})->name('login');
+
+
+
 
 
 

@@ -10,19 +10,25 @@ use App\Http\Controllers\Api\AuthController;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+
+
 // Protected routes
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'user']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/refresh', [AuthController::class, 'refresh']);
+
+    Route::get('/test', function () {
+        echo "test ";
+    });
     //Route::apiResource('users', UserController::class);
     // Example protected resource routes 
- 
+
 });
 
-// Route::get('/test', function () {
-//    echo "test ";
-// });
+Route::apiResource('users', UserController::class);
+
+
 
 
 // Route::get('/test222', function () {
@@ -34,7 +40,3 @@ Route::middleware('auth:sanctum')->group(function () {
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
-
-
-Route::apiResource('users', UserController::class);
-
